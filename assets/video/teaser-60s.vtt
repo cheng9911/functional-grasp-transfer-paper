@@ -1,0 +1,79 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:04.500
+Wrist and finger adjustments preserve
+this grasp across six human hand shapes.
+
+2
+00:00:05.600 --> 00:00:08.933
+Fingertip tracking twists
+the SVH grasp sideways.
+
+3
+00:00:09.600 --> 00:00:13.700
+Across five robots, projection
+passes 38 paths against 4.
+
+4
+00:00:14.600 --> 00:00:17.067
+The grasp passes every geometric check.
+
+5
+00:00:17.667 --> 00:00:19.867
+Yet feedback alone drops the spoon.
+
+6
+00:00:20.433 --> 00:00:22.467
+Open-hand learning also fails.
+
+7
+00:00:23.067 --> 00:00:24.833
+Mapped corrections sustain the lift
+
+8
+00:00:24.833 --> 00:00:26.967
+and win with a quarter of the training budget.
+
+9
+00:00:27.600 --> 00:00:31.167
+Even a steady lift can leave
+fingers inside the bowl.
+
+10
+00:00:31.933 --> 00:00:33.967
+Grasp margins keep them clear,
+
+11
+00:00:33.967 --> 00:00:36.933
+more than doubling joint
+success across trials.
+
+12
+00:00:37.600 --> 00:00:41.200
+One shared policy stabilizes
+this vase across five hands.
+
+13
+00:00:41.833 --> 00:00:44.467
+Only Shadow preserves all four relations.
+
+14
+00:00:45.100 --> 00:00:48.333
+On hardware, Inspire grips the vase handle.
+
+15
+00:00:49.133 --> 00:00:51.867
+Both the vase and Moka pot lift clear.
+
+16
+00:00:52.600 --> 00:00:54.467
+Inspire lifts a canister.
+
+17
+00:00:55.133 --> 00:00:57.067
+Both hands lift spatulas.
+
+18
+00:00:57.700 --> 00:00:59.667
+Tool use remains untested.

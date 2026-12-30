@@ -1,0 +1,242 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:02.967
+Can the same grasp work on different hands?
+
+2
+00:00:03.767 --> 00:00:07.567
+Even a geometrically valid
+grasp can drop the spoon.
+
+3
+00:00:08.333 --> 00:00:11.167
+Even a steady lift can block the bowl.
+
+4
+00:00:12.100 --> 00:00:15.033
+Six margins locate opposing
+fingers around the object.
+
+5
+00:00:15.567 --> 00:00:17.500
+We fit hand shape, then drives.
+
+6
+00:00:18.067 --> 00:00:20.400
+Feedback and learning reuse those margins.
+
+7
+00:00:21.100 --> 00:00:25.200
+On the same spoon, each demonstrator
+chooses different opposing fingers.
+
+8
+00:00:25.600 --> 00:00:27.833
+The smallest hand misses the flask.
+
+9
+00:00:28.467 --> 00:00:32.500
+Adjusting wrist and fingers restores
+opposition across all six shapes.
+
+10
+00:00:33.100 --> 00:00:35.867
+Tracking fingertips turns
+the SVH grasp sideways.
+
+11
+00:00:36.333 --> 00:00:38.433
+Shadow and Linker miss the midpoint bound.
+
+12
+00:00:39.100 --> 00:00:41.400
+Two projections realign the SVH.
+
+13
+00:00:41.967 --> 00:00:44.433
+All five maintain opposition through release.
+
+14
+00:00:45.100 --> 00:00:47.900
+Projection passes 38 paths
+against 4 for tracking.
+
+15
+00:00:48.367 --> 00:00:49.700
+Inspire benefits.
+
+16
+00:00:50.167 --> 00:00:52.433
+Less penetration cannot guarantee opposition.
+
+17
+00:00:53.100 --> 00:00:55.367
+This grasp passes all six margins.
+
+18
+00:00:55.933 --> 00:00:58.967
+With feedback alone, removing
+support drops the spoon.
+
+19
+00:00:59.533 --> 00:01:01.867
+Learning from an open hand also fails.
+
+20
+00:01:02.433 --> 00:01:05.400
+Learned corrections around the
+mapped grasp sustain the lift.
+
+21
+00:01:06.100 --> 00:01:08.833
+Mapped control wins with a
+quarter of the interactions.
+
+22
+00:01:09.333 --> 00:01:12.200
+Rewarding hold alone sacrifices pose accuracy.
+
+23
+00:01:12.733 --> 00:01:15.467
+Training for both reduces
+variation across seeds.
+
+24
+00:01:16.100 --> 00:01:17.867
+Both policies lift this spoon.
+
+25
+00:01:18.367 --> 00:01:20.433
+The baseline fingers slide into the bowl.
+
+26
+00:01:20.933 --> 00:01:22.400
+Margins keep them clear.
+
+27
+00:01:22.900 --> 00:01:25.400
+Most geometry failures begin before liftoff.
+
+28
+00:01:26.100 --> 00:01:29.467
+Margins reduce drift, but even
+the reference overlaps the cap.
+
+29
+00:01:30.000 --> 00:01:32.967
+Across trials, margins more
+than double joint success.
+
+30
+00:01:33.500 --> 00:01:35.467
+Fingers stay closer to their patches.
+
+31
+00:01:36.100 --> 00:01:38.433
+Residual Hold freezes the correction.
+
+32
+00:01:39.067 --> 00:01:41.533
+Wrist rotation and drive motion fall sharply,
+
+33
+00:01:41.533 --> 00:01:43.233
+with similar pose success.
+
+34
+00:01:44.100 --> 00:01:46.933
+A shared policy masks unavailable drives.
+
+35
+00:01:47.567 --> 00:01:49.467
+All five stabilize this vase,
+
+36
+00:01:49.467 --> 00:01:52.133
+but only Shadow preserves
+every grasp relation.
+
+37
+00:01:53.100 --> 00:01:55.900
+One student matches four
+specialists on stability.
+
+38
+00:01:56.433 --> 00:01:58.800
+Linker training erases earlier skills.
+
+39
+00:01:59.367 --> 00:02:01.400
+Rehearsal restores them at a cost.
+
+40
+00:02:01.967 --> 00:02:04.400
+Both six-drive hands still lose geometry.
+
+41
+00:02:05.100 --> 00:02:09.167
+A dedicated controller smooths
+the simulated ROCOS arm.
+
+42
+00:02:09.967 --> 00:02:14.400
+With both hands, wrist motion nearly
+vanishes once the vase settles.
+
+43
+00:02:15.100 --> 00:02:18.000
+Watch the fingers close
+around the vase handle.
+
+44
+00:02:18.800 --> 00:02:23.233
+The same right hand wraps around the
+narrow handle of a printed Moka pot.
+
+45
+00:02:24.033 --> 00:02:29.200
+Both vessels rise off the table and stay
+aloft, with their spouts unobstructed.
+
+46
+00:02:31.600 --> 00:02:35.300
+The Inspire hand grips the
+canister just below the rim.
+
+47
+00:02:36.133 --> 00:02:40.133
+On the left arm, the silver
+Linker hand grips a spatula.
+
+48
+00:02:40.933 --> 00:02:45.133
+Both hands lift by the handle,
+leaving the wooden blades clear.
+
+49
+00:02:46.600 --> 00:02:50.667
+In separate vase trials, open-loop
+replay loses thumb contact.
+
+50
+00:02:51.367 --> 00:02:56.433
+With force feedback, opposing signals
+persist, though the index exceeds its target.
+
+51
+00:02:57.100 --> 00:02:58.700
+Projection preserves opposition.
+
+52
+00:02:59.100 --> 00:03:00.867
+Margins protect working surfaces.
+
+53
+00:03:01.267 --> 00:03:03.533
+Stability transfers more
+readily than geometry.
+
+54
+00:03:03.933 --> 00:03:05.433
+Tool use remains untested.

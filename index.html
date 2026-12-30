@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An embodiment-agnostic object-centric grasp formulation that jointly governs cross-morphology kinematic projection and closed-loop stabilization under load across heterogeneous robot hands.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f2f5f9">
+  <title>Functional Grasp Transfer Across Heterogeneous Hands via Object-Centric Geometric Constraints</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=1">
+  <script src="site.js?v=1" defer></script>
+  <script type="module" src="explorer.js?v=1"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to interactive explorer</a>
+
+  <header>
+    <div class="review-pill"><i></i>Anonymous Companion Website · Under Peer Review</div>
+    <h1>Functional Grasp Transfer <span>Across Heterogeneous Hands via Object-Centric Geometric Constraints</span></h1>
+    <p class="lead">Under bilateral morphological heterogeneity, how can one embodiment-agnostic grasp formulation jointly govern cross-morphology kinematic projection and closed-loop stabilization under load—preserving functional grasp topology while scaling policy execution across hands?</p>
+    <nav class="top-nav" aria-label="Project sections">
+      <a href="#explorer" data-view="explorer">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2.8 7v10L12 22l9.2-5V7L12 2Zm0 20V12L3 7m9 5 9-5"/></svg>
+        Explorer
+      </a>
+      <a href="#video" data-view="video">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m10 9 5 3-5 3Z"/></svg>
+        Video
+      </a>
+      <a href="#hardware" data-view="hardware">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v12H3Z"/><circle cx="12" cy="14" r="3.5"/></svg>
+        Hardware
+      </a>
+      <a href="#results" data-view="results">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M8 16v-4m5 4V5m5 11V9"/></svg>
+        Results &amp; Method
+      </a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ==================== VIEW 1: INTERACTIVE EXPLORER ==================== -->
+    <section id="explorer" class="view" aria-label="Interactive grasp transfer explorer">
+      <div class="hero-strip">
+        <div class="hero-video-wrap">
+          <video id="hero-loop" autoplay muted loop playsinline preload="metadata" poster="assets/video/hero-34s.webp" aria-label="34-second silent visual overview of functional grasp transfer">
+            <source src="assets/video/hero-34s.mp4" type="video/mp4">
+          </video>
+          <span class="hero-badge">34 s Silent Overview</span>
+          <button type="button" class="hero-toggle" id="hero-toggle" aria-label="Pause overview video">Pause</button>
+        </div>
+        <div class="hero-copy">
+          <p><strong>Core insight:</strong> Object-pose stability under load (<em>J</em>) does not automatically preserve the demonstrated functional grasp geometry (<em>G</em>). We represent each demonstration as an SE(3)-invariant six-margin envelope that governs Stage&nbsp;1 two-layer projection, Stage&nbsp;2 margin-guided residual control, and post-load auditing.</p>
+          <div class="kpi-grid">
+            <div class="kpi"><strong>97.4%</strong><span>5-hand opposition (38/39 vs. 10.3%)</span></div>
+            <div class="kpi"><strong>+44.5 pp</strong><span>Shadow stability <em>J</em> (27.7% → 72.2%)</span></div>
+            <div class="kpi"><strong>2.37×</strong><span>Joint fidelity <em>J ∩ G</em> (10.8% → 25.6%)</span></div>
+            <div class="kpi"><strong>98.8%</strong><span>4-hand shared student <em>J</em> (±2 pp equiv.)</span></div>
+          </div>
+          <div class="hero-actions">
+            <a class="btn primary" href="#video" data-jump="video">Watch 60 s / 186 s Narrated Videos</a>
+            <a class="btn" href="#hardware" data-jump="hardware">Real ROCOS Bench + 50 Hz Force Logs</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="explorer-head">
+        <div>
+          <h2>Interactive 4-Scenario Explorer</h2>
+          <p class="section-sub">Switch across all four experimental stages below to inspect synchronized clips and per-frame telemetry.</p>
+        </div>
+        <div class="scenario-tabs" role="tablist" aria-label="Explorer scenarios">
+          <button type="button" role="tab" data-scenario="human" aria-selected="true">1. Cross-Human</button>
+          <button type="button" role="tab" data-scenario="projection" aria-selected="false">2. 5-Hand Projection</button>
+          <button type="button" role="tab" data-scenario="load" aria-selected="false">3. Stability vs. Fidelity</button>
+          <button type="button" role="tab" data-scenario="sharing" aria-selected="false">4. 5-Hand Shared &amp; ROCOS</button>
+        </div>
+      </div>
+
+      <div id="explorer-sub" class="sub-controls" aria-label="Scenario options"></div>
+
+      <div class="explorer-stage">
+        <div class="stage-banner">
+          <strong id="stage-title">Loading explorer…</strong>
+          <span id="stage-subtitle"></span>
+        </div>
+        <div id="stage-grid" class="tile-grid cols-3"></div>
+        <div class="explorer-player">
+          <button type="button" id="exp-play">Pause</button>
+          <button type="button" id="exp-speed" aria-label="Toggle playback speed">1.0×</button>
+          <input type="range" id="exp-scrub" min="0" max="1000" value="0" aria-label="Synchronized playback timeline">
+          <output id="exp-time">0.00 s</output>
+        </div>
+      </div>
+      <p id="explorer-takeaway" class="explorer-takeaway"></p>
+    </section>
+
+    <!-- ==================== VIEW 2: VIDEO SHOWCASE ==================== -->
+    <section id="video" class="view" hidden aria-label="Narrated and silent video showcase">
+      <h2>Supplementary Video Showcase</h2>
+      <p class="section-sub">All deliverables are 1080p at 30 fps with burned-in captions and synchronized WebVTT tracks. Click any chapter pill below to jump directly to that section.</p>
+
+      <figure class="video-featured">
+        <div class="demo-screen" data-player="master">
+          <div class="demo-poster">
+            <img src="assets/video/master-186s.webp" width="1280" height="720" alt="Full 186-second narrated supplementary showcase preview.">
+            <a class="play" href="assets/video/master-186s.mp4" aria-label="Play full 186-second narrated showcase">
+              <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M8 4v16l13-8z"/></svg>
+            </a>
+          </div>
+          <video hidden controls playsinline preload="none" poster="assets/video/master-186s.webp" aria-label="Full 186-second narrated showcase">
+            <source src="assets/video/master-186s.mp4" type="video/mp4">
+            <track kind="captions" src="assets/video/master-186s.vtt" srclang="en" label="English" default>
+          </video>
+        </div>
+        <div class="chapter-bar" role="group" aria-label="Master video chapters">
+          <button type="button" class="chapter-btn" data-seek="0"><span>00:00</span>Overview</button>
+          <button type="button" class="chapter-btn" data-seek="12"><span>00:12</span>Ch. 1 · Cross-Morphology Projection</button>
+          <button type="button" class="chapter-btn" data-seek="53"><span>00:53</span>Ch. 2 · Residual Learning</button>
+          <button type="button" class="chapter-btn" data-seek="76"><span>01:16</span>Ch. 3 · Grasp Geometry Under Load</button>
+          <button type="button" class="chapter-btn" data-seek="104"><span>01:44</span>Ch. 4 · Cross-Hand Sharing</button>
+          <button type="button" class="chapter-btn" data-seek="125"><span>02:05</span>Ch. 5 · Mounted &amp; Physical Bench</button>
+        </div>
+      </figure>
+
+      <div class="video-grid">
+        <figure class="video-card">
+          <div class="demo-screen" data-player="teaser">
+            <div class="demo-poster">
+              <img src="assets/video/teaser-60s.webp" width="1280" height="720" alt="60-second narrated teaser preview.">
+              <a class="play" href="assets/video/teaser-60s.mp4" aria-label="Play 60-second narrated teaser">
+                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M8 4v16l13-8z"/></svg>
+              </a>
+            </div>
+            <video hidden controls playsinline preload="none" poster="assets/video/teaser-60s.webp" aria-label="60-second narrated teaser">
+              <source src="assets/video/teaser-60s.mp4" type="video/mp4">
+              <track kind="captions" src="assets/video/teaser-60s.vtt" srclang="en" label="English" default>
+            </video>
+          </div>
+          <figcaption><strong>60 s Narrated Teaser</strong><span>1080p30 · Audio + English WebVTT · 25% real bench</span></figcaption>
+        </figure>
+
+        <figure class="video-card">
+          <div class="demo-screen" data-player="hero">
+            <div class="demo-poster">
+              <img src="assets/video/hero-34s.webp" width="1280" height="720" alt="34-second silent visual reel preview.">
+              <a class="play" href="assets/video/hero-34s.mp4" aria-label="Play 34-second silent visual reel">
+                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M8 4v16l13-8z"/></svg>
+              </a>
+            </div>
+            <video hidden controls playsinline muted loop preload="none" poster="assets/video/hero-34s.webp" aria-label="34-second silent visual reel">
+              <source src="assets/video/hero-34s.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption><strong>34 s Silent Visual Reel</strong><span>1080p30 · 0 audio tracks · 44% real bench</span></figcaption>
+        </figure>
+      </div>
+
+      <details class="expandable">
+        <summary>Inspect 12-frame decoded master contact sheet</summary>
+        <figure>
+          <a href="assets/figures/master-contact-sheet.webp"><img src="assets/figures/master-contact-sheet.webp" loading="lazy" alt="Twelve-frame contact sheet summarizing all chapters of the 186-second master video."></a>
+          <figcaption>Decoded frames spanning cross-human adaptation, 5-hand camera projection, load-bearing drift vs. margins, 5-hand sharing, mounted ROCOS simulation, and physical bench trials.</figcaption>
+        </figure>
+      </details>
+    </section>
+
+    <!-- ==================== VIEW 3: PHYSICAL HARDWARE BENCH ==================== -->
+    <section id="hardware" class="view" hidden aria-label="Physical hardware bench demonstrations">
+      <h2>Physical Bench Demonstrations &amp; 50 Hz Force Telemetry</h2>
+      <p class="section-sub">Validation on a physical 7-DoF ROCOS dual-arm platform equipped with heterogeneous dexterous hands on two arms.</p>
+
+      <div class="hardware-intro">
+        <img src="assets/hardware/bench-setup.webp" width="1280" height="720" loading="lazy" alt="Physical dual-arm ROCOS bench with right Inspire RH56E2 hand, left LinkerHand L20, and 3D-printed and wooden test objects.">
+        <div>
+          <h3>Dual-Arm Heterogeneous Bench</h3>
+          <ul>
+            <li><strong>Right arm · Inspire RH56E2 (6 drives):</strong> Integrated 5-finger force sensors running 50 Hz closed-loop force closure on 3D-printed vessels and wooden tools.</li>
+            <li><strong>Left arm · LinkerHand L20 (16 drives):</strong> Multi-zone tactile sensing arrays demonstrating cross-embodiment handle grasping on the opposite arm.</li>
+            <li><strong>Paired reference check:</strong> Each video below includes the corresponding HOT3D human demonstration inset to verify handle clearance, spout/opening freedom, and blade avoidance.</li>
+          </ul>
+          <p class="scope-note"><strong>Scope boundary (Sec. 3.5):</strong> These bench trials demonstrate physical grasp geometry preservation and force-closure contact persistence across two distinct hands and four object types; they do not claim full zero-shot transfer of the 10 Hz PPO residual policy or statistical repeatability.</p>
+        </div>
+      </div>
+
+      <div class="hw-grid">
+        <article class="hw-card">
+          <div class="demo-screen" data-player="hw-2743">
+            <div class="demo-poster">
+              <img src="assets/hardware/real-vase-2743.webp" loading="lazy" alt="Right Inspire RH56E2 lifting a 3D-printed vase by its handle.">
+              <div class="human-inset"><img src="assets/hardware/human-2743.webp" loading="lazy" alt="Human demonstration on vase 2743."><em>Human ref.</em></div>
+              <a class="play" href="assets/hardware/real-vase-2743.mp4" aria-label="Play 3D-printed vase real-robot demonstration">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M8 4v16l13-8z"/></svg>
+              </a>
+            </div>
+            <video hidden controls playsinline muted preload="none" poster="assets/hardware/real-vase-2743.webp" aria-label="3D-printed vase lift on Inspire RH56E2">
+              <source src="assets/hardware/real-vase-2743.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="hw-meta">
+            <strong>3D-Printed Vase (HOT3D 2743)</strong>
+            <span class="hw-hand">Right Arm · Inspire RH56E2</span>
+            <p>Fingers wrap around the side handle while leaving the flared pouring opening completely unobstructed.</p>
+          </div>
+        </article>
+
+        <article class="hw-card">
+          <div class="demo-screen" data-player="hw-2045">
+            <div class="demo-poster">
+              <img src="assets/hardware/real-moka-2045.webp" loading="lazy" alt="Right Inspire RH56E2 lifting a 3D-printed Moka pot by its handle.">
+              <div class="human-inset"><img src="assets/hardware/human-2045.webp" loading="lazy" alt="Human demonstration on Moka pot 2045."><em>Human ref.</em></div>
+              <a class="play" href="assets/hardware/real-moka-2045.mp4" aria-label="Play 3D-printed Moka pot real-robot demonstration">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M8 4v16l13-8z"/></svg>
+              </a>
+            </div>
+            <video hidden controls playsinline muted preload="none" poster="assets/hardware/real-moka-2045.webp" aria-label="3D-printed Moka pot lift on Inspire RH56E2">
+              <source src="assets/hardware/real-moka-2045.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="hw-meta">
+            <strong>3D-Printed Moka Pot (HOT3D 2045)</strong>
+            <span class="hw-hand">Right Arm · Inspire RH56E2</span>
+            <p>Fingers close below the top lid on the rear handle, keeping the front pouring spout clear.</p>
+          </div>
+        </article>
+
+        <article class="hw-card">
+          <div class="demo-screen" data-player="hw-2255">
+            <div class="demo-poster">
+              <img src="assets/hardware/real-canister-2255.webp" loading="lazy" alt="Right Inspire RH56E2 lifting a 3D-printed canister near its rim.">
+              <div class="human-inset"><img src="assets/hardware/human-2255.webp" loading="lazy" alt="Human demonstration on canister 2255."><em>Human ref.</em></div>
+              <a class="play" href="assets/hardware/real-canister-2255.mp4" aria-label="Play 3D-printed canister real-robot demonstration">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M8 4v16l13-8z"/></svg>
+              </a>
+            </div>
+            <video hidden controls playsinline muted preload="none" poster="assets/hardware/real-canister-2255.webp" aria-label="3D-printed canister lift on Inspire RH56E2">
+              <source src="assets/hardware/real-canister-2255.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="hw-meta">
+            <strong>3D-Printed Canister (HOT3D 2255)</strong>
+            <span class="hw-hand">Right Arm · Inspire RH56E2</span>
+            <p>Cylindrical rim opposition maintains stable vertical lift with 50 Hz force-closure grip.</p>
+          </div>
+        </article>
+
+        <article class="hw-card">
+          <div class="demo-screen" data-player="hw-3288">
+            <div class="demo-poster">
+              <img src="assets/hardware/real-spatula-3288.webp" loading="lazy" alt="Right Inspire RH56E2 lifting a wooden spatula by its handle.">
+              <div class="human-inset"><img src="assets/hardware/human-3288.webp" loading="lazy" alt="Human demonstration on spatula 3288."><em>Human ref.</em></div>
+              <a class="play" href="assets/hardware/real-spatula-3288.mp4" aria-label="Play wooden spatula Inspire real-robot demonstration">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M8 4v16l13-8z"/></svg>
+              </a>
+            </div>
+            <video hidden controls playsinline muted preload="none" poster="assets/hardware/real-spatula-3288.webp" aria-label="Wooden spatula lift on Inspire RH56E2">
+              <source src="assets/hardware/real-spatula-3288.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="hw-meta">
+            <strong>Wooden Spatula (HOT3D 3288)</strong>
+            <span class="hw-hand">Right Arm · Inspire RH56E2</span>
+            <p>Underactuated 6-drive hand grips the shaft under eccentric load with the working blade clear.</p>
+          </div>
+        </article>
+
+        <article class="hw-card">
+          <div class="demo-screen" data-player="hw-2016">
+            <div class="demo-poster">
+              <img src="assets/hardware/real-spatula-2016.webp" loading="lazy" alt="Left LinkerHand L20 lifting a wooden spatula by its handle.">
+              <div class="human-inset"><img src="assets/hardware/human-2016.webp" loading="lazy" alt="Human demonstration on spatula 2016."><em>Human ref.</em></div>
+              <a class="play" href="assets/hardware/real-spatula-2016.mp4" aria-label="Play wooden spatula LinkerHand L20 real-robot demonstration">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M8 4v16l13-8z"/></svg>
+              </a>
+            </div>
+            <video hidden controls playsinline muted preload="none" poster="assets/hardware/real-spatula-2016.webp" aria-label="Wooden spatula lift on LinkerHand L20">
+              <source src="assets/hardware/real-spatula-2016.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="hw-meta">
+            <strong>Wooden Spatula (HOT3D 2016)</strong>
+            <span class="hw-hand">Left Arm · LinkerHand L20</span>
+            <p>Articulated 16-drive left hand transfers the handle grasp while leaving the blade working zone free.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="telemetry-card">
+        <div class="telemetry-head">
+          <div>
+            <h3>50 Hz Physical Force Telemetry · Vase 2743 (Inspire RH56E2)</h3>
+            <p class="section-sub" style="margin:4px 0 0">Normalized contact intensity recorded at 50 Hz across two separate bench trials. Hover over either chart to inspect exact five-finger readings.</p>
+          </div>
+          <div class="telemetry-legend" aria-label="Chart legend">
+            <span><i style="background:#d97706"></i>Thumb</span>
+            <span><i style="background:#164caa"></i>Index</span>
+            <span><i style="background:#0f766e"></i>Middle / Ring / Little</span>
+            <span><i style="background:#94a3b8;height:1px;border-top:2px dashed #64748b"></i>Lift &amp; Hold onset</span>
+          </div>
+        </div>
+        <div class="telemetry-grid">
+          <div class="chart-box">
+            <div class="chart-box-head">
+              <span>Open-loop position replay</span>
+              <span class="pill-bad">Thumb contact lost during hold</span>
+            </div>
+            <svg id="chart-openloop" viewBox="0 0 520 220" role="img" aria-label="Open-loop 50 Hz force telemetry on vase 2743 showing thumb signal falling to zero."></svg>
+            <div id="readout-openloop" class="chart-readout">Hover to inspect 50 Hz normalized sensor readings.</div>
+          </div>
+          <div class="chart-box">
+            <div class="chart-box-head">
+              <span>Stage 2a · 50 Hz force closure</span>
+              <span class="pill-ok">Opposing thumb &amp; finger signals persist</span>
+            </div>
+            <svg id="chart-force" viewBox="0 0 520 220" role="img" aria-label="Force-closure 50 Hz telemetry on vase 2743 showing persistent opposing thumb and finger contact."></svg>
+            <div id="readout-force" class="chart-readout">Hover to inspect 50 Hz normalized sensor readings.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: RESULTS & METHOD ==================== -->
+    <section id="results" class="view" hidden aria-label="Quantitative results and method overview">
+      <div class="result-menu" role="navigation" aria-label="Experiment tabs">
+        <a href="#results">Exp 1 · Projection</a>
+        <a href="#results-exp2">Exp 2 · Residual RL</a>
+        <a href="#results-exp3">Exp 3 · Grasp Fidelity</a>
+        <a href="#results-exp4">Exp 4 · Cross-Hand Sharing</a>
+        <a href="#results-method">Method Architecture</a>
+      </div>
+
+      <!-- EXP 1 -->
+      <article data-result="results" aria-label="Experiment 1 cross-morphology projection">
+        <div class="findings">
+          <div>
+            <h2>Five-hand continuous opposition</h2>
+            <p>Optimizing fingertip coordinates during approach exhausts wrist and joint freedom once closure begins: Position tracking fails <strong>89.7%</strong> of trajectories (4/39), whereas two-layer object-centric projection preserves continuous opposition on <strong>97.4%</strong> (38/39).</p>
+            <figure class="comparison">
+              <figcaption>Continuous closure-to-release pass rate across 5 robot hands · higher is better</figcaption>
+              <ul>
+                <li><span>Position tracking</span><span class="track"><i style="width:10.3%"></i></span><strong>10.3% (4/39)</strong></li>
+                <li><span>Direct decoding</span><span class="track"><i style="width:87.2%"></i></span><strong>87.2% (34/39)</strong></li>
+                <li class="ours"><span>Two-layer (Ours)</span><span class="track"><i style="width:97.4%"></i></span><strong>97.4% (38/39)</strong></li>
+              </ul>
+            </figure>
+            <p>Removing Layer&nbsp;1 (morphological bone-length pre-fit) drops only tightly coupled 6-drive Inspire from <strong>9/9 to 5/9</strong>, confirming mechanism-dependent value.</p>
+          </div>
+          <div>
+            <h2>Cross-human adaptation (6 shapes)</h2>
+            <p>Across <strong>6,168</strong> active frames on 174 transfers to six InterHand2.6M MANO shapes (162.0–199.5&nbsp;mm), uncompensated mapping fails on 771 frames (376 from the smallest hand alone). Layer&nbsp;1 restores <strong>100%</strong> active-frame feasibility.</p>
+            <figure class="comparison">
+              <figcaption>Smallest-hand (162.0 mm) flask transfer · max tip shift before vs. after</figcaption>
+              <ul>
+                <li class="warn"><span>Before correction</span><span class="track"><i style="width:100%"></i></span><strong>20.28 mm</strong></li>
+                <li class="ours"><span>After Layer 1</span><span class="track"><i style="width:4.6%"></i></span><strong>0.94 mm</strong></li>
+              </ul>
+            </figure>
+            <p>The solver absorbs the 37.5&nbsp;mm length gap via <strong>32.4&nbsp;mm</strong> wrist displacement and <strong>12.5°</strong> mean joint adaptation while locking assigned fingertips to sub-millimeter precision.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Method (Offline 135-trajectory collision panel)</th>
+                <th>Continuous Opposition Pass</th>
+                <th>Median Peak Penetration (mm)</th>
+                <th>Trade-off Note</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th>Vector baseline A</th><td>0 / 135</td><td>13.87</td><td>No opposition envelope</td></tr>
+              <tr><th>Vector baseline B</th><td>0 / 135</td><td>13.16</td><td>No opposition envelope</td></tr>
+              <tr><th>DexPilot-style optimizer</th><td>0 / 135</td><td>14.43</td><td>High penetration, misses envelope</td></tr>
+              <tr><th>TopoRetarget</th><td>0 / 135</td><td>1.03</td><td>Lowest clearance penetration, loses opposition</td></tr>
+              <tr><th>Direct decoding</th><td>124 / 135</td><td>9.64</td><td>Single-stage drive projection</td></tr>
+              <tr class="featured"><th>Two-layer projection (Ours)</th><td>124 / 135</td><td>9.70</td><td>Preserves opposition; contact resolved in Stage 2</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <details class="expandable">
+          <summary>View full Table 4A/4B benchmark slide</summary>
+          <figure>
+            <a href="assets/figures/sota-comparison.webp"><img src="assets/figures/sota-comparison.webp" loading="lazy" alt="Benchmark comparison table across five hands and 135 offline collision trajectories."></a>
+            <figcaption>Per-hand continuous opposition passes (39-trajectory panel) and offline geometric–penetration trade-off (135-trajectory panel).</figcaption>
+          </figure>
+        </details>
+      </article>
+
+      <!-- EXP 2 -->
+      <article data-result="results-exp2" hidden aria-label="Experiment 2 residual learning">
+        <div class="findings">
+          <div>
+            <h2>Equal-budget stability on Shadow (29 grasps)</h2>
+            <p>With wrist trajectory, object target, active digits, and force targets identically aligned, anchoring 10&nbsp;Hz PPO around the Stage&nbsp;1 mapped finger reference raises hold-and-pose success <em>J</em> by <strong>+44.5 pp</strong> and cuts cross-seed standard deviation nearly fivefold (10.89% → 2.27%).</p>
+            <figure class="comparison">
+              <figcaption>Final checkpoint over 2,900 paired perturbations/seed (3 seeds) · higher is better</figcaption>
+              <ul>
+                <li><span>Feedback only (J)</span><span class="track"><i style="width:44.1%"></i></span><strong>44.1%</strong></li>
+                <li><span>Partially open PPO (J)</span><span class="track"><i style="width:27.7%"></i></span><strong>27.7%</strong></li>
+                <li class="ours"><span>Mapped + Residual (J)</span><span class="track"><i style="width:72.2%"></i></span><strong>72.2%</strong></li>
+                <li class="ok"><span>Mapped Lift-Hold (H)</span><span class="track"><i style="width:90.1%"></i></span><strong>90.1%</strong></li>
+              </ul>
+            </figure>
+            <p>Conditional pose accuracy given lift (<em>J/H</em>) rises from <strong>53.1%</strong> to <strong>80.1%</strong> because unguided closure induces object tilt and slip.</p>
+          </div>
+          <div>
+            <h2>4× sample-efficiency speedup</h2>
+            <p>At only <strong>1.9M interactions</strong> (one-quarter of the 7.6M budget), the mapped residual controller already reaches <strong>57.5%</strong> <em>J</em>—more than double the unmapped baseline's final 7.6M score (<strong>27.9%</strong>).</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Interactions</th><th>Partially Open <em>J</em> (%)</th><th>Mapped Ref. <em>J</em> (%)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th>1.9 M (25%)</th><td>7.7</td><td><strong>57.5</strong></td></tr>
+                  <tr><th>3.8 M (50%)</th><td>17.7</td><td><strong>68.4</strong></td></tr>
+                  <tr><th>5.7 M (75%)</th><td>27.6</td><td><strong>71.4</strong></td></tr>
+                  <tr class="featured"><th>7.6 M (100%)</th><td>27.9</td><td>72.2</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Feedback alone without learned residual corrections drops steeply on lower-DoF mechanisms: Shadow <strong>44.1%</strong>, Inspire <strong>7.1%</strong>, Linker <strong>3.4%</strong>, SVH <strong>2.6%</strong>, Ability <strong>2.4%</strong>.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- EXP 3 -->
+      <article data-result="results-exp3" hidden aria-label="Experiment 3 grasp fidelity under load">
+        <div class="findings">
+          <div>
+            <h2>Object stability does not preserve grasp geometry</h2>
+            <p>Under 10<em>m</em>&nbsp;N downward load, stability-only PPO maintains pose (<em>J</em> = 72.2%) yet allows opposing fingers to drift into tool working zones. Passing the <strong>same six Stage&nbsp;1 signed margins</strong> into 10&nbsp;Hz observations and rewards more than doubles joint <em>J ∩ G</em> (<strong>2.37×</strong>) at identical <em>J</em>.</p>
+            <figure class="comparison">
+              <figcaption>Shadow Hand across 29 grasps (3 seeds; 5,340 paired stable lifts for patch, 2,327 for zone)</figcaption>
+              <ul>
+                <li><span>Base PPO · J</span><span class="track"><i style="width:72.2%"></i></span><strong>72.2%</strong></li>
+                <li class="ours"><span>+Margins · J</span><span class="track"><i style="width:72.3%"></i></span><strong>72.3%</strong></li>
+                <li><span>Base PPO · J ∩ G</span><span class="track"><i style="width:10.8%"></i></span><strong>10.8%</strong></li>
+                <li class="ours"><span>+Margins · J ∩ G</span><span class="track"><i style="width:25.6%"></i></span><strong>25.6%</strong></li>
+                <li><span>Base · 15 mm patch</span><span class="track"><i style="width:58.9%"></i></span><strong>58.9%</strong></li>
+                <li class="ok"><span>+Margins · 15 mm patch</span><span class="track"><i style="width:68.2%"></i></span><strong>68.2%</strong></li>
+                <li class="warn"><span>Base · Zone entry ↓</span><span class="track"><i style="width:14.7%"></i></span><strong>14.7%</strong></li>
+                <li class="ok"><span>+Margins · Zone entry ↓</span><span class="track"><i style="width:9.4%"></i></span><strong>9.4%</strong></li>
+              </ul>
+            </figure>
+          </div>
+          <div>
+            <h2>Early drift onset &amp; Residual Hold</h2>
+            <p><strong>90.3%</strong> of valid baseline <em>J \ G</em> failures (<strong>4,124 / 4,567</strong>) have already exited the grasp envelope <em>G</em> by the end of supported closure (<em>t</em> = 3.0&nbsp;s)—before liftoff even begins.</p>
+            <p>Enabling <strong>Residual Hold</strong> once stable contact latches suppresses post-grasp micro-tremor without hurting stability (<em>J</em>: 72.2% → 72.9%):</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Hold stability metric</th><th>Without Latch</th><th>Residual Hold</th><th>Reduction</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th>Post-grasp wrist travel (mm)</th><td>31.03</td><td><strong>6.16</strong></td><td><strong>−80.1%</strong></td></tr>
+                  <tr><th>Post-grasp wrist rotation (°)</th><td>29.84</td><td><strong>2.92</strong></td><td><strong>−90.2%</strong></td></tr>
+                  <tr class="featured"><th>Finger drive variation</th><td>2.22</td><td>0.16</td><td>−92.8%</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- EXP 4 -->
+      <article data-result="results-exp4" hidden aria-label="Experiment 4 cross-embodiment policy sharing">
+        <div class="findings">
+          <div>
+            <h2>4-hand sharing &amp; 5th-hand rehearsal</h2>
+            <p>One action-masked student matches four specialist teachers on aggregate <em>J</em> (<strong>98.8% vs. 99.1%</strong>, difference −0.31&nbsp;pp, 90% CI [−0.72, +0.11]&nbsp;pp strictly within ±2&nbsp;pp equivalence). Adding LinkerHand L20 without rehearsal triggers catastrophic forgetting (98.9% → 9.6%); four-hand rehearsal recovers <strong>+89.0&nbsp;pp</strong> retention.</p>
+            <figure class="comparison">
+              <figcaption>Prior 4-hand hold-and-pose retention J (%) after 5th-hand Linker adaptation</figcaption>
+              <ul>
+                <li><span>Initial 4-hand student</span><span class="track"><i style="width:98.9%"></i></span><strong>98.9%</strong></li>
+                <li class="warn"><span>Linker-only update</span><span class="track"><i style="width:9.6%"></i></span><strong>9.6%</strong></li>
+                <li class="ours"><span>5-hand rehearsal</span><span class="track"><i style="width:98.5%"></i></span><strong>98.5%</strong></li>
+              </ul>
+            </figure>
+            <p>Rehearsal trades Linker strict compliance slightly (<strong>67.9% → 58.6%</strong>) to protect all four prior embodiments. Mounted ROCOS arm smoothing cuts wrist RMS acceleration by <strong>90.2%</strong> (L20) and <strong>89.8%</strong> (Inspire).</p>
+          </div>
+          <div>
+            <h2>Honest cross-hand geometry boundary</h2>
+            <p>In a 3-hand margin-shaped distillation study, dynamic stability <em>J</em> transfers far more readily across mechanisms than complete four-relation grasp geometry <em>G</em>:</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Hand (3-hand shared +<em>g</em><sub>i</sub>)</th><th>Drives</th><th>Stability <em>J</em></th><th>Joint <em>J ∩ G</em></th></tr>
+                </thead>
+                <tbody>
+                  <tr class="featured"><th>Shadow Hand</th><td>18</td><td>99.0% (891/900)</td><td>59.6% (536/900)</td></tr>
+                  <tr><th>Ability Hand</th><td>6</td><td>92.2% (830/900)</td><td>0.0% (0/900)</td></tr>
+                  <tr><th>Inspire Hand</th><td>6</td><td>65.3% (588/900)</td><td>0.0% (0/900)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Underactuated 6-drive mechanisms improve individual margins under load yet exhibit <strong>46.5°–58.8°</strong> median clamping-axis deviation (exceeding the strict 30° threshold across all 100 hold samples), defining a clear kinematic–actuation realizability boundary.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- METHOD -->
+      <article data-result="results-method" hidden aria-label="Method architecture overview">
+        <h2>Two-Stage Object-Centric Framework</h2>
+        <p class="section-sub">One SE(3)-invariant six-margin grasp envelope links offline cross-embodiment projection, load-bearing residual control, and unified evaluation.</p>
+        <figure>
+          <a href="assets/figures/method-architecture.webp"><img src="assets/figures/method-architecture.webp" loading="lazy" alt="Two-stage functional grasp transfer architecture diagram showing object-centric envelope, two-layer projection, dual-rate control, and cross-embodiment sharing." style="border:1px solid var(--border);border-radius:8px;background:#fff"></a>
+        </figure>
+        <div class="method-steps">
+          <div class="method-step">
+            <h3>1. Object-Centric Envelope G</h3>
+            <p>Encodes each demonstrated thumb–finger opposition pair with six SE(3)-invariant signed margins in the object frame: lower/upper aperture, clamping axis (≤30°), pair midpoint radius, and opposing-side half-spaces.</p>
+          </div>
+          <div class="method-step">
+            <h3>2. Two-Layer Kinematic Projection</h3>
+            <p>Layer&nbsp;1 adapts wrist pose and free joint rotations to target bone lengths while tracking palm-frame bone directions; Layer&nbsp;2 projects into native coupled drive space with shared minimax slack recovery.</p>
+          </div>
+          <div class="method-step">
+            <h3>3. Dual-Rate Margin-Guided Control</h3>
+            <p>Couples a 50&nbsp;Hz per-finger force-feedback closure loop with a 10&nbsp;Hz bounded wrist–finger residual PPO policy shaped by the same six worst-pair grasp margins, plus Residual Hold after contact latching.</p>
+          </div>
+          <div class="method-step">
+            <h3>4. Action-Masked Cross-Hand Sharing</h3>
+            <p>Distills specialist teachers into one morphology-conditioned student over a shared wrist–finger residual interface using hand-specific active-drive masks and four-hand rehearsal for new mechanisms.</p>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    Anonymous companion website prepared for peer review · No tracking or analytics · All simulation metrics match frozen evaluation logs.
+  </footer>
+</body>
+</html>
